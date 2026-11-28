@@ -10,7 +10,7 @@ export const createDiscoveryModules = (posts, pages, config) => {
   };
   if (config.siteUrl) {
     modules['public/sitemap.xml'] = buildSitemap({
-      posts,
+      posts: posts.filter(post => !post.draft),
       pages,
       siteUrl: config.siteUrl,
       basePath: config.basePath,

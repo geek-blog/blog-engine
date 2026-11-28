@@ -63,7 +63,7 @@ incomplete consent settings. Route-level noindex always wins.
 
 Content processing writes a static `public/robots.txt` on every run. It disallows crawling by default and emits an
 absolute sitemap declaration when a canonical site URL is configured. `public/sitemap.xml` is only generated when
-that URL exists.
+that URL exists. Draft posts are excluded from the sitemap, and their static routes carry a noindex robots meta tag.
 
 ## Testing Strategy
 
@@ -91,4 +91,4 @@ Cookie removal covers the current hostname and parent-domain candidates used by 
 - Browser-level consent and event tests would complement the current deterministic Node test suite.
 
 ---
-Last updated: 2026-07-23
+Last updated: 2026-11-28
