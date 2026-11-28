@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { useParams, useSearchParams, Navigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { getPostBySlug } from '@content/posts';
+import { hasDraftsParam } from '../utils/drafts';
 import config from '@config';
 import { markdownRemarkPlugins, markdownRehypePlugins, markdownComponents } from '../components/blog/markdownConfig';
 import DialogueContent from '../components/blog/DialogueContent';
@@ -15,12 +16,13 @@ import BlogPostHeader from '../components/blog/BlogPostHeader';
 
 function BlogPost() {
   const { slug } = useParams();
+  const [searchParams] = useSearchParams();
   const post = getPostBySlug(slug);
   const [showOpponent, setShowOpponent] = useState(true);
   const articleRef = useRef(null);
   const { active } = useAnalyticsConsent();
 
-  if (!post) {
+  if (!post || (post.draft && !hasDraftsParam(searchParams))) {
     return <Navigate to="/404" replace />;
   }
 
@@ -37,7 +39,12 @@ function BlogPost() {
 
   return (
     <Layout>
-      <PageMetadata title={post.title} description={post.excerpt} canonicalPath={`/${post.slug}`} />
+      <PageMetadata
+        title={post.title}
+        description={post.excerpt}
+        canonicalPath={`/${post.slug}`}
+        noindex={post.draft === true}
+      />
       <ArticleAnalytics active={active} articleRef={articleRef} post={post} />
       <div className={containerClassName}>
         <article ref={articleRef} className="blog-post">

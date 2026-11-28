@@ -10,6 +10,7 @@ function BlogPostHeader({ post, showOpponent, onToggle }) {
     )}
     <div className="blog-post-header">
       {post.category && <span className="category-badge">{post.category}</span>}
+      {post.draft && <span className="draft-badge">Draft</span>}
       <h1 className="blog-post-title">{post.title}</h1>
       <div className="blog-post-meta">
         <div className="post-author">

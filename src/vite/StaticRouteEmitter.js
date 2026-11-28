@@ -19,7 +19,7 @@ export class StaticRouteEmitter {
     const posts = await this.#load('posts');
     const pages = await this.#load('pages');
     pages.forEach(page => this.#write(page.slug, template, page.title, page.description));
-    posts.forEach(post => this.#write(post.slug, template, post.title, post.excerpt));
+    posts.forEach(post => this.#write(post.slug, template, post.title, post.excerpt, post.draft === true));
   }
 
   async #load(name) {
@@ -28,18 +28,19 @@ export class StaticRouteEmitter {
     return (await import(pathToFileURL(file).href))[name] || [];
   }
 
-  #write(slug, template, title, description) {
-    const html = this.#render(template, title, description || this.config.description);
+  #write(slug, template, title, description, noindex = false) {
+    const html = this.#render(template, title, description || this.config.description, noindex);
     fs.writeFileSync(path.join(this.outDir, `${slug}.html`), html);
     fs.mkdirSync(path.join(this.outDir, slug), { recursive: true });
     fs.writeFileSync(path.join(this.outDir, slug, 'index.html'), html);
   }
 
-  #render(template, title, description) {
+  #render(template, title, description, noindex) {
     const siteName = this.config.siteName || this.config.title || 'Blog';
     const meta = `<meta name="description" content="${escapeHtml(description)}" />`;
+    const robots = noindex ? '\n    <meta name="robots" content="noindex,nofollow" />' : '';
     return template
-      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(`${title} | ${siteName}`)}</title>\n    ${meta}`);
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(`${title} | ${siteName}`)}</title>\n    ${meta}${robots}`);
   }
 }
 

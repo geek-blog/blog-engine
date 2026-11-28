@@ -19,11 +19,14 @@ const readMarkdown = filePath => {
 export const readPosts = projectRoot => markdownFiles(path.join(projectRoot, 'content/posts'), true)
   .map(filePath => {
     const { data, content, sourcePath } = readMarkdown(filePath);
-    const slug = path.basename(filePath, '.md');
+    const filename = path.basename(filePath, '.md');
+    const draft = data.draft === true || filename.endsWith('.draft');
+    const slug = draft && filename.endsWith('.draft') ? filename.slice(0, -'.draft'.length) : filename;
     return {
       sourcePath,
       originalContent: content,
       slug,
+      draft,
       title: data.title || 'Untitled',
       date: data.date || new Date().toISOString().split('T')[0],
       author: data.author || 'Anonymous',

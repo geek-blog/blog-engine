@@ -209,6 +209,26 @@ body {
   align-self: flex-start;
 }
 
+.draft-badge {
+  display: inline-block;
+  background-color: #B45309;
+  color: var(--color-background);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 16px 8px;
+  align-self: flex-start;
+}
+
+.drafts-notice {
+  margin-top: 24px;
+  font-size: var(--font-size-small);
+  color: var(--color-text-meta);
+}
+
 .post-title {
   font-family: var(--font-heading);
   font-size: var(--font-size-h1);

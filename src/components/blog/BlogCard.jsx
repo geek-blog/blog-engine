@@ -1,8 +1,11 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { hasDraftsParam } from '../../utils/drafts';
 
 function BlogCard({ post }) {
+  const [searchParams] = useSearchParams();
+  const query = hasDraftsParam(searchParams) ? '?drafts' : '';
   return (
-    <Link to={`/${post.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+    <Link to={`/${post.slug}${query}`} style={{ textDecoration: 'none', color: 'inherit' }}>
       <article className="post-card">
         {post.coverImage && (
           <div className="post-image">
@@ -13,6 +16,7 @@ function BlogCard({ post }) {
           {post.category && (
             <span className="category-badge">{post.category}</span>
           )}
+          {post.draft && <span className="draft-badge">Draft</span>}
           <h3 className="post-title">{post.title}</h3>
           <div className="post-meta">
             <span className="post-date">{post.date}</span>
